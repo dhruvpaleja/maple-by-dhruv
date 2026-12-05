@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple, show it don't say it · concept by Dhruv</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Watch your own message turn unreadable">
+<meta property="og:image" content="https://dhruvpaleja.github.io/maple-by-dhruv/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=array@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e2e2e2;--ink:#221a18;--muted:#6f7080;--coral:#ff7a50;--coral2:#ff9771;--card:#fff;--line:#d6d6da;--dark:#171717}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,Inter,system-ui,sans-serif}
+.array{font-family:Array,Manrope,sans-serif;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.top img{height:22px;width:114px}
+.tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 13px}
+.glow{position:relative}
+.glow:before{content:"";position:absolute;inset:-80px 10% auto;height:520px;background:radial-gradient(closest-side,rgba(255,151,113,.45),transparent);z-index:-1}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1.02;text-align:center;margin:26px auto 14px;max-width:1000px}
+.gain{text-align:center;max-width:760px;margin:0 auto 34px;color:#4a4547;font-size:clamp(16px,1.9vw,19px)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:920px){.ba{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:26px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.label{position:absolute;top:12px;left:12px;z-index:4;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:30px}
+.before .label{background:#fff;border:1px solid var(--line);color:#7a6f6c}
+.after .label{background:var(--coral);color:#fff}
+.before img{width:100%;display:block}
+.before .flag{position:absolute;left:50%;transform:translateX(-50%);top:46%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:7px 12px;border-radius:10px;white-space:nowrap}
+.mini{background:linear-gradient(180deg,#f1e3de,#e9e9ea);padding:52px 22px 22px;height:100%}
+.mini h3{font-size:clamp(22px,2.6vw,34px);text-align:center;margin:0 0 6px;line-height:1.05}
+.mini p{text-align:center;color:#5b5557;font-size:13px;margin:0 0 14px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px}
+.node{background:#fff;border-radius:14px;padding:10px;font-size:11px;min-height:96px;border:1px solid var(--line)}
+.node b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.node code{font:10.5px/1.35 "JetBrains Mono",monospace;word-break:break-all;display:block}
+.node.enc{background:var(--dark);color:#fff;border-color:var(--dark)}
+.node.enc b{color:var(--coral2)}
+.arrow{color:var(--coral);font-weight:800}
+.caption{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;color:#5b5557;margin:14px 0 60px}
+@media(max-width:920px){.caption{grid-template-columns:1fr}}
+.caption b{color:var(--ink)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.05;margin:0 0 10px}
+.sub{color:#5b5557;max-width:680px;margin:0 0 26px}
+/* live demo */
+.demo{background:#fff;border-radius:28px;padding:26px;border:1px solid var(--line)}
+.inrow{display:flex;gap:10px;margin-bottom:20px}
+.inrow input{flex:1;font:500 17px Manrope;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fafafa;outline:none}
+.inrow input:focus{border-color:var(--coral)}
+.inrow button{font:800 15px Manrope;background:var(--coral);color:#fff;border:0;border-radius:16px;padding:0 24px;cursor:pointer}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.lanes{grid-template-columns:1fr}}
+.lane{border-radius:20px;padding:18px}
+.lane h4{margin:0 0 12px;font-size:15px;letter-spacing:.02em}
+.lane.typ{background:#f6f6f7;border:1px dashed #c9c9cf}
+.lane.mpl{background:#fff4f0;border:1px solid #ffd6c7}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;margin-bottom:12px;opacity:.25;transition:opacity .35s}
+.step.on{opacity:1}
+.step i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:#e4e4e8}
+.lane.mpl .step i{background:var(--coral);color:#fff}
+.step b{display:block;font-size:14px}
+.step small{color:var(--muted);font-size:12.5px}
+.box{margin-top:6px;font:12px/1.45 "JetBrains Mono",monospace;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;word-break:break-all;max-height:84px;overflow:hidden}
+.box.dark{background:var(--dark);color:#ffd2c2;border-color:var(--dark)}
+.bad{color:#b42318;font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.three{grid-template-columns:1fr}}
+.three div{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line)}
+.three b{display:block;font-size:17px;margin-bottom:6px}
+.three span{color:#5b5557;font-size:15px}
+.fixed{font-size:14px;color:#4a4547}.fixed li{margin:6px 0}
+.fixed code{font:12.5px "JetBrains Mono",monospace;background:#fff;padding:1px 6px;border-radius:6px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
+footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap glow">
+<div class="top"><img src="logo.svg" alt="Maple"><span class="tag">Concept by Dhruv · 5 Dec 2026</span></div>
+
+<h1 class="array">Don't say private.<br>Show it.</h1>
+<p class="gain">Your homepage tells people "Maple cannot see your chats." I built a hero where they type their own message and watch it turn unreadable before it leaves their screen. Real encryption, running in their browser.</p>
+
+<div class="ba">
+  <div class="panel before">
+    <span class="label">Today</span>
+    <img src="before.jpg" alt="maple.ai homepage today">
+    <div class="flag">The privacy promise is one line of grey text</div>
+  </div>
+  <div class="panel after">
+    <span class="label">Rebuilt</span>
+    <div class="mini">
+      <h3 class="array">Private AI chat and work</h3>
+      <p>Type anything. Watch what Maple's servers get.</p>
+      <div class="flow">
+        <div class="node"><b>You type</b><code id="m1">my bloodwork came back weird, what does high ALT mean?</code></div>
+        <span class="arrow">→</span>
+        <div class="node enc"><b>Maple's servers see</b><code id="m2">pQ3x9Lr0vN0kXc2u8Rz5Wm1Jt4FyBa7HhK0sE2dQiV6oGc…</code></div>
+        <span class="arrow">→</span>
+        <div class="node"><b>Only the enclave reads</b><code>Open model answers inside the secure enclave, then encrypts the reply back to you.</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="caption">
+  <div><b>Today:</b> a beautiful hero, but the reason to switch, that Maple can't read your chats, is a sentence people have heard from every app.</div>
+  <div><b>Rebuilt:</b> the first thing a visitor does is type, and they see the difference with their own words. Same Array headline, coral and Manrope as maple.ai.</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+  <h2 class="array">Try it</h2>
+  <p class="sub">This uses your browser's own encryption (AES-GCM, a fresh key made on this page). Nothing is sent anywhere. The left side shows the path most AI apps describe in their own policies.</p>
+  <div class="demo">
+    <div class="inrow"><input id="msg" value="I think my cofounder is about to quit. How do I talk to him?" maxlength="160"><button id="go">Send</button></div>
+    <div class="lanes">
+      <div class="lane typ">
+        <h4>A typical AI chat app</h4>
+        <div class="step" data-s="0"><i>1</i><div><b>Sent to the provider</b><small>Protected in transit, readable once it arrives</small><div class="box" id="t1"></div></div></div>
+        <div class="step" data-s="1"><i>2</i><div><b>Stored on their servers</b><small>Kept under the provider's data policy</small><div class="box" id="t2"></div></div></div>
+        <div class="step" data-s="2"><i>3</i><div><b>Can be used to train models</b><small><span class="bad">Yes, by default</span> on many consumer plans</small></div></div>
+      </div>
+      <div class="lane mpl">
+        <h4>Maple</h4>
+        <div class="step" data-s="0"><i>1</i><div><b>Encrypted on your device</b><small>Before it leaves your screen</small><div class="box dark" id="c1"></div></div></div>
+        <div class="step" data-s="1"><i>2</i><div><b>What Maple's servers hold</b><small>Ciphertext only. Maple can't read it.</small><div class="box dark" id="c2"></div></div></div>
+        <div class="step" data-s="2"><i>3</i><div><b>Read only inside the enclave</b><small>An open model answers in the secure enclave, and the reply comes back encrypted</small><div class="box" id="c3"></div></div></div>
+      </div>
+    </div>
+    <p class="note">A demo of the idea, not Maple's real protocol. The left column paraphrases common industry practice from Maple's own comparison table.</p>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2 class="array">Why it works</h2>
+  <div class="three">
+    <div><b>People believe what they do</b><span>Typing your own secret and seeing gibberish lands harder than any comparison table.</span></div>
+    <div><b>It's the screenshot people share</b><span>"Here's what the server sees" is a post that travels on X and Nostr, where your users already are.</span></div>
+    <div><b>It tees up Maple Work in the cloud</b><span>The same visual explains the next product: your task keeps running, and still nobody can see it.</span></div>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+  <h2 style="font-size:24px">Also fixed</h2>
+  <ul class="fixed">
+    <li>Old links on the previous domain go to the right page. Today <code>trymaple.ai/careers</code>, <code>/blog</code>, <code>/how-it-works</code> and old <code>/blog/…</code> posts redirect to <code>app.maple.ai</code> and show "404 Route not found", including the Careers link from the week you said you're hiring.</li>
+  </ul>
+</div>
+</section>
+
+<div class="wrap">
+<footer>Unsolicited concept by Dhruv Paleja, not affiliated with Maple Privacy Labs. Logo, typeface choice and copy lines are Maple's, used only to show the idea. "Today" is a screenshot of maple.ai on 5 Dec 2026. · <a href="https://dhruvpaleja.vercel.app">dhruvpaleja.vercel.app</a></footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+let key;
+async function enc(text){
+  key=key||await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text));
+  return {iv,ct,txt:b64(iv)+'.'+b64(ct)};
+}
+async function dec(o){return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:o.iv},key,o.ct));}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+  const m=$('msg').value.trim()||'hello';
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('on'));
+  ['t1','t2','c1','c2','c3'].forEach(i=>$(i).textContent='');
+  const o=await enc(m);
+  for(let s=0;s<3;s++){
+    document.querySelectorAll(`.step[data-s="${s}"]`).forEach(x=>x.classList.add('on'));
+    if(s===0){$('t1').textContent=m;$('c1').textContent=o.txt;}
+    if(s===1){$('t2').textContent='{"user":"you","message":"'+m+'"}';$('c2').textContent=o.txt.slice(0,120);}
+    if(s===2){$('c3').textContent='Enclave decrypts: "'+(await dec(o))+'"';}
+    await sleep(650);
+  }
+}
+$('go').onclick=run;$('msg').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+// hero mini: encrypt the sample line live
+enc($('m1').textContent).then(o=>{$('m2').textContent=o.txt.slice(0,64)+'…'});
+run();
+</script>
+</body>
+</html>
